@@ -1,0 +1,13 @@
+#cloud-config
+hostname: lab-ubuntu
+timezone: Asia/Ho_Chi_Minh
+users:
+  - name: lab
+    gecos: SentinelOps lab
+    groups: [sudo]
+    shell: /bin/bash
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    lock_passwd: true
+    ssh_authorized_keys:
+      - "DAN_NOI_DUNG_FILE_id_ed25519.pub_VAO_DAY"
+ssh_pwauth: false
