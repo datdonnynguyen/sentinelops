@@ -11,7 +11,8 @@ $dir = "$env:USERPROFILE\lab-images"
 & $vb modifyvm lab-ubuntu --memory 2048 --cpus 2 `
     --nic1 nat --macaddress1 080027AA0001 `
     --nic2 hostonly --hostonlyadapter2 "VirtualBox Host-Only Ethernet Adapter" --macaddress2 080027AA0010 `
-    --graphicscontroller vmsvga --audio-enabled off
+    --graphicscontroller vmsvga --audio-enabled off `
+    --paravirt-provider hyperv   # KVM làm VM treo lúc khởi động khi VirtualBox chạy qua Windows Hypervisor Platform
 
 # 3. Gắn ổ seed để cloud-init đặt tên máy, user lab + SSH key, IP 192.168.56.10
 & $vb storageattach lab-ubuntu --storagectl IDE --port 1 --device 0 --type dvddrive --medium "$dir\seed-lab-ubuntu.iso"
